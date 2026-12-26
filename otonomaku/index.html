@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音の膜 — Resonance / Continuity Project</title>
+<meta name="description" content="曲に合わせて、半透明の形が呼吸するように動く音楽プレイヤー。ブラウザで開くだけで使えます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- 手元で開いたときは /assets/site.css が無いので、サイトのものを読む -->
+<link rel="stylesheet" href="/assets/site.css" onerror="this.onerror=null;this.href='https://reso-ai.jp/assets/site.css'">
+<style>
+.section h2{margin-bottom:22px}
+.shots{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.shots img{width:100%;height:auto;border-radius:10px}.shots img:first-child{grid-column:1/-1;border-radius:14px;box-shadow:var(--shadow-lg)}
+.small{font-size:13px;color:var(--muted);margin-top:18px}
+.plain{max-width:var(--read);font-size:14.5px;line-height:2;padding-left:1.4em}.plain li{margin:.3em 0}
+.keys{border-collapse:collapse;font-size:14.5px}.keys th,.keys td{text-align:left;font-weight:400;padding:9px 32px 9px 0;border-bottom:1px solid var(--line)}.keys th{color:var(--clay-deep)}
+@media(max-width:640px){.shots{grid-template-columns:1fr}.site-header .bar{flex-wrap:wrap;gap:8px 24px}.site-nav{margin-left:0}}
+</style>
+</head>
+<body>
+
+<!-- ── SHARED HEADER ── -->
+<header class="site-header">
+  <div class="bar">
+    <a href="/" class="brand">Resonance <span class="mark">/</span> Continuity</a>
+    <nav class="site-nav">
+      <a href="/">Top</a>
+      <a href="/workshop/">Workshop</a>
+      <a href="/about/overview">About</a>
+      <a href="/archive/">Archive</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="wrap">
+    <h1>音の<em>膜</em></h1>
+    <p class="lead">曲に合わせて、半透明の形が呼吸するように動く音楽プレイヤーです。画面の隅に小さく置いて、聴きながら眺められます。</p>
+    <div class="btn-row"><a class="btn" href="app.html">音の膜を開く</a></div>
+    <p class="small">パソコン向け。インストールも登録もいりません。手元に曲がなくても、「試しに聴く」でListening Roomの曲が流れます。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap shots">
+    <img src="a.jpg" width="1500" height="938" alt="黒地に金色の丸い形。中に網目のような模様があり、まわりを光の粒の輪が斜めに囲んでいる">
+    <img src="b.jpg" width="960" height="720" alt="金色の立方体と、斜めに傾いた細い輪">
+    <img src="c.jpg" width="960" height="720" alt="青い突起のある形と、外へ散る花火のような粒">
+    <img src="d.jpg" width="960" height="720" alt="赤地に重なる3枚の丸い膜と、花の形に広がる粒">
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">01 — できること</span></div>
+    <h2>流す、拾う、置いておく。</h2>
+<ul class="plain">
+<li>手持ちの曲を流す。フォルダごと足せます</li>
+<li>マイクで拾った音で動かす。楽器でも、部屋で鳴っている音でも</li>
+<li>絵だけを小さな窓にして、ほかの作業の手前に置く</li>
+<li>好きな画像を背景に敷く。真ん中の形は、大きさも位置も変えられます</li>
+<li>気に入った見た目を9つまで覚えて、数字キーで呼び出す</li>
+</ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">02 — 使い方</span></div>
+    <h2>押せば、動き出す。</h2>
+<ol class="plain">
+<li>「試しに聴く」を押す。自分の曲を流すときは「曲を足す」で選ぶ</li>
+<li>「見た目」で形と色を選ぶ。迷ったら「おまかせで混ぜる」</li>
+<li>「別の窓に出す」を押すと、絵だけが小さな窓になる</li>
+</ol>
+<h2 style="margin:44px 0 14px">よく使うキー</h2>
+<table class="keys">
+<tr><th>スペース</th><td>再生・一時停止</td></tr>
+<tr><th>N / P</th><td>次の曲 / 前の曲</td></tr>
+<tr><th>R</th><td>見た目をおまかせで混ぜる</td></tr>
+<tr><th>W</th><td>絵だけを別の窓に出す</td></tr>
+<tr><th>K</th><td>キーの一覧を出す</td></tr>
+</table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">03 — 使う前に</span></div>
+    <h2>知っておいてほしいこと。</h2>
+<ul class="plain">
+<li>選んだ曲や画像、マイクの音を外へ送ることはありません</li>
+<li>見た目の設定はブラウザに残ります。曲のリストは残りません</li>
+<li>小さな窓を手前に置く機能は、Chrome、Edge、Firefoxの新しい版で使えます</li>
+<li>ファンが回るときは、「設定」の「軽く動かす」を押してください</li>
+</ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">04 — 作り方</span></div>
+    <h2>「なんか変」と言う係。</h2>
+<p class="prose">コードはClaudeが書きました。自分は、曲を流して、見て、「なんか変」と言う係です。</p>
+  </div>
+</section>
+
+<!-- ── SHARED FOOTER ── -->
+<footer class="site-footer">
+  <div class="row">
+    <div class="cr">Resonance / Continuity Project — 2025–2026</div>
+    <div class="links">
+      <a href="mailto:chosai@reso-ai.jp">chosai@reso-ai.jp</a>
+      <a href="/">Top →</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
