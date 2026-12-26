@@ -13,9 +13,10 @@
 <style>
 .section h2{margin-bottom:22px}
 .shots{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
-.shots img{width:100%;height:auto;border-radius:10px}.shots img:first-child{grid-column:1/-1;border-radius:14px;box-shadow:var(--shadow-lg)}
+.shots img{width:100%;height:auto;border-radius:10px;background:#16110c}.shots img:first-child{grid-column:1/-1;border-radius:14px;box-shadow:var(--shadow-lg)}
 .small{font-size:13px;color:var(--muted);margin-top:18px}
 .plain{max-width:var(--read);font-size:14.5px;line-height:2;padding-left:1.4em}.plain li{margin:.3em 0}
+.plain a,.prose a{color:var(--clay-deep);text-decoration:underline;text-underline-offset:3px}
 .keys{border-collapse:collapse;font-size:14.5px}.keys th,.keys td{text-align:left;font-weight:400;padding:9px 32px 9px 0;border-bottom:1px solid var(--line)}.keys th{color:var(--clay-deep)}
 @media(max-width:640px){.shots{grid-template-columns:1fr}.site-header .bar{flex-wrap:wrap;gap:8px 24px}.site-nav{margin-left:0}}
 </style>
@@ -47,10 +48,10 @@
 
 <section class="section">
   <div class="wrap shots">
-    <img src="a.jpg" width="1500" height="938" alt="黒地に金色の丸い形。中に網目のような模様があり、まわりを光の粒の輪が斜めに囲んでいる">
-    <img src="b.jpg" width="960" height="720" alt="金色の立方体と、斜めに傾いた細い輪">
-    <img src="c.jpg" width="960" height="720" alt="青い突起のある形と、外へ散る花火のような粒">
-    <img src="d.jpg" width="960" height="720" alt="赤地に重なる3枚の丸い膜と、花の形に広がる粒">
+    <img src="a.jpg" loading="eager" decoding="sync" fetchpriority="high" width="1500" height="938" alt="黒地に金色の丸い形。中に網目のような模様があり、まわりを光の粒の輪が斜めに囲んでいる">
+    <img src="b.jpg" loading="eager" decoding="sync" width="960" height="720" alt="金色の立方体と、斜めに傾いた細い輪">
+    <img src="c.jpg" loading="eager" decoding="sync" width="960" height="720" alt="青い突起のある形と、外へ散る花火のような粒">
+    <img src="d.jpg" loading="eager" decoding="sync" width="960" height="720" alt="赤地に重なる3枚の丸い膜と、花の形に広がる粒">
   </div>
 </section>
 
@@ -74,6 +75,7 @@
     <h2>押せば、動き出す。</h2>
 <ol class="plain">
 <li>「試しに聴く」を押す。自分の曲を流すときは「曲を足す」で選ぶ</li>
+<li>動きを「にぎやかに」「静かに」から選ぶ。机に置いて眺めるなら「静かに」</li>
 <li>「見た目」で形と色を選ぶ。迷ったら「おまかせで混ぜる」</li>
 <li>「別の窓に出す」を押すと、絵だけが小さな窓になる</li>
 </ol>
@@ -95,7 +97,7 @@
 <ul class="plain">
 <li>選んだ曲や画像、マイクの音を外へ送ることはありません</li>
 <li>見た目の設定はブラウザに残ります。曲のリストは残りません</li>
-<li>小さな窓を手前に置く機能は、Chrome、Edge、Firefoxの新しい版で使えます</li>
+<li>小さな窓を手前に置く機能は、Chrome、Edge、Firefoxの新しい版で使えます。Safariでは普通の別窓になります</li>
 <li>ファンが回るときは、「設定」の「軽く動かす」を押してください</li>
 </ul>
   </div>
@@ -106,6 +108,21 @@
     <div class="section-head"><span class="eyebrow">04 — 作り方</span></div>
     <h2>「なんか変」と言う係。</h2>
 <p class="prose">コードはClaudeが書きました。自分は、曲を流して、見て、「なんか変」と言う係です。</p>
+  </div>
+</section>
+
+<section class="section" id="rules">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">05 — 使うときのルール</span></div>
+    <h2>自由に使って、直して、配ってください。</h2>
+<ul class="plain">
+<li>使うのも、改造するのも、無料で配り直すのも自由です。配り直すときは、元の作者として<span style="white-space:nowrap">「荒木兆彩」</span>の名前を残してください</li>
+<li>試聴の曲と、背景や説明の画像は荒木兆彩の作品です。そう書いてあれば自由に使えます</li>
+<li>有料で売るなど、お金をもらう目的で使うときは、先に相談してください</li>
+<li>相談、ご意見、ご要望は <a href="mailto:chosai@reso-ai.jp">chosai@reso-ai.jp</a> へどうぞ</li>
+</ul>
+<p class="prose" style="margin-top:22px">手元に置きたい人は、<a href="otonomaku.html" download="otonomaku.html">1つのHTMLファイルで保存</a>できます。試聴の曲と背景の画像は付きません。</p>
+<p class="small">正式な条件は、プログラムがMIT Licenseに販売を除く条件（Commons Clause）を付けたもの、曲と画像が<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" rel="license">クリエイティブ・コモンズ 表示 - 非営利 4.0 国際</a>です。<a href="LICENSE.txt">全文と名前の書き方</a></p>
   </div>
 </section>
 
