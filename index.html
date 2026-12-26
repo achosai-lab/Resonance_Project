@@ -9,6 +9,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* ── featured: 音の膜（トップだけで使う） ── */
+  .feat{background:var(--ink);color:var(--bg);padding:72px 0;border-bottom:1px solid var(--line)}
+  .feat-in{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+  .feat-media{display:block;border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .feat-media img{display:block;width:100%;height:auto;transition:transform .6s}
+  .feat-media:hover img{transform:scale(1.02)}
+  .feat .eyebrow{display:block;margin-bottom:18px}
+  .feat h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.4vw,34px);line-height:1.45;color:var(--bg);margin-bottom:18px;text-wrap:balance}
+  .feat h2 em{font-style:normal;color:var(--gold)}
+  .feat p{font-size:14px;line-height:2;color:rgba(245,241,234,.72);margin-bottom:28px}
+  .feat .btn.ghost{color:var(--bg);border-color:rgba(245,241,234,.45)}
+  .feat .btn.ghost:hover{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+  .feat .note{font-size:12px;color:rgba(245,241,234,.5);margin:16px 0 0}
+  @media (max-width:820px){.feat{padding:56px 0}.feat-in{grid-template-columns:1fr;gap:28px}}
+</style>
 </head>
 <body>
 
@@ -39,6 +55,23 @@
       <a class="btn ghost" href="/about/overview.html">About →</a>
     </div>
     <img class="hero-media" id="heroImg" src="pic/reso_top1.webp" alt="Resonance Project cover" decoding="async">
+  </div>
+</section>
+
+<!-- ── FEATURED: 音の膜 ── -->
+<section class="feat">
+  <div class="wrap feat-in">
+    <a class="feat-media" href="/otonomaku/"><img src="/otonomaku/a.jpg" width="1500" height="938" alt="音の膜の画面。黒地に金色の丸い膜が浮かび、まわりを光の粒の輪が囲んでいる" loading="lazy" decoding="async"></a>
+    <div>
+      <span class="eyebrow">Featured — 音の膜</span>
+      <h2>「呼吸する構造」を、<br><em>目で見る</em>。</h2>
+      <p>曲に合わせて、半透明の膜が呼吸するように動く音楽プレイヤー。Listening Room の曲でも、手元の曲でも動きます。ブラウザで開くだけで使えます。</p>
+      <div class="btn-row">
+        <a class="btn" href="/otonomaku/">音の膜を見る →</a>
+        <a class="btn ghost" href="/otonomaku/app.html">すぐに開く</a>
+      </div>
+      <p class="note">パソコン向け。インストールも登録もいりません。</p>
+    </div>
   </div>
 </section>
 
