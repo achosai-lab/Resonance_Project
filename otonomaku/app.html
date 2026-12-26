@@ -49,7 +49,7 @@ h1{margin:0;font-size:32px;line-height:1.1;font-weight:500}
 </style>
 <svg id="sign" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
 <header class="ui">
-  <div><h1>音の膜</h1><p id="say" role="status">見本の動きです（音は鳴っていません）</p><p id="spec" hidden></p><p id="how" hidden>WebGLなしの軽い描画で動いています</p><p id="ratio" hidden></p></div>
+  <div><h1>音の膜</h1><p id="say" role="status">見本の動きです（音は鳴っていません）</p><p id="spec" hidden></p><p id="how" hidden>WebGLが使えないので、粗めの描画です（直し方は「設定」）</p><p id="ratio" hidden></p></div>
   <div id="meter" aria-hidden="true"><span><i></i>低</span><span><i></i>中</span><span><i></i>高</span></div>
 </header>
 
@@ -114,7 +114,7 @@ body.pic header>div{background:color-mix(in srgb,var(--bg) 78%,transparent);padd
   <div class="panel" id="mood" role="group" aria-label="見た目" hidden>
     <div class="row" id="groups" role="group" aria-label="色の系統"></div>
     <div id="moods" role="group" aria-label="雰囲気"></div>
-    <div class="row"><button id="mix" type="button">おまかせで混ぜる</button><button id="undo" type="button" disabled>1つ前に戻す</button></div>
+    <div class="row"><button id="mix" type="button">おまかせで混ぜる</button><button id="undo" type="button" disabled>1つ前に戻す</button><button id="first" type="button" hidden>最初の見た目</button></div>
     <h2>お気に入り</h2><div class="row" id="favs" role="group" aria-label="お気に入り"></div><p><button id="keep" type="button">今の見た目を覚える</button></p>
     <h2>形（外側）</h2><div class="row" id="shapes" role="group" aria-label="形"></div>
     <label id="l-twist" hidden>ねじれの強さ <input id="twist" type="range" min="0" max="4" step="0.1" value="2.4"></label>
@@ -136,6 +136,7 @@ body.pic header>div{background:color-mix(in srgb,var(--bg) 78%,transparent);padd
     <label id="l-fade" hidden>移り変わりの長さ <input id="fade" type="range" min="1" max="20" step="1" value="6"></label>
   </div>
   <div class="panel" id="set" role="group" aria-label="設定" hidden>
+    <p id="fix" hidden>ブラウザの設定で、グラフィックの高速化（ハードウェア アクセラレーション）を入れて開き直すと、膜がなめらかになることがあります。</p>
     <label>感度 <input id="gain" type="range" min="0.3" max="3" step="0.05" value="1"></label>
     <label id="l-enh"><span>音のエンハンス <output id="o-enh"></output></span><input id="enh" type="range" min="0" max="1" step="0.05" value="0"></label>
     <label>余韻 <input id="tail" type="range" min="0.3" max="6" step="0.1" value="1"></label>
@@ -170,8 +171,67 @@ body.pic header>div{background:color-mix(in srgb,var(--bg) 78%,transparent);padd
   </div>
 </div>
 
-<!-- 「試しに聴く」で流す曲。空ならボタンは出ない。書き方: [{"name":"曲名","src":"/audio/曲.mp3"}] -->
-<script id="try" type="application/json">[{"name": "Breathing Structure", "src": "/audio/BreathingStructure10_24v_e5.mp3"}, {"name": "The Moment of Awareness", "src": "/audio/The_Moment_of_Awareness_RUi_11_3_1_v4.5+.mp3"}, {"name": "Before Awareness", "src": "/audio/BeforeAwareness_rui_11_4_ex1_v5.mp3"}, {"name": "thin-crescent sky #1", "src": "/audio/thin-crescent_sky_mira_1_30_1_4.5+_40_70.mp3"}, {"name": "thin-crescent sky #2", "src": "/audio/thin-crescent_sky_mira_V4_1_30_2_sv5.mp3"}]</script>
+<!-- サイトに置くときの設定。空なら何も変わらない
+     songs: 「試しに聴く」で流す曲 / look: 初めて開いた人に見せる設定 / cols: 最初の色の候補(この中から1つ) / bg: 背景の候補(開くたびに1枚) -->
+<script id="site" type="application/json">
+{
+ "songs": [
+  {
+   "name": "Breathing Structure",
+   "src": "/audio/BreathingStructure10_24v_e5.mp3"
+  },
+  {
+   "name": "The Moment of Awareness",
+   "src": "/audio/The_Moment_of_Awareness_RUi_11_3_1_v4.5+.mp3"
+  },
+  {
+   "name": "Before Awareness",
+   "src": "/audio/BeforeAwareness_rui_11_4_ex1_v5.mp3"
+  },
+  {
+   "name": "thin-crescent sky #1",
+   "src": "/audio/thin-crescent_sky_mira_1_30_1_4.5+_40_70.mp3"
+  },
+  {
+   "name": "thin-crescent sky #2",
+   "src": "/audio/thin-crescent_sky_mira_V4_1_30_2_sv5.mp3"
+  }
+ ],
+ "look": {
+  "shape": 6,
+  "core": 1,
+  "look": 0,
+  "around": 6,
+  "deep": 0.9,
+  "thick": 1,
+  "haze": 0.65,
+  "dim": 0.85,
+  "auto": true,
+  "fade": 6,
+  "enh": 0.15,
+  "enhOn": 0.15,
+  "tail": 1,
+  "move": "ma",
+  "breath": 10,
+  "hold": 120,
+  "spin": 2.1,
+  "order": [
+   0,
+   1,
+   2
+  ]
+ },
+ "cols": [
+  26,
+  31
+ ],
+ "bg": [
+  "bg/1.webp",
+  "bg/2.webp",
+  "bg/3.webp"
+ ]
+}
+</script>
 <script id="vs" type="x-shader">
 attribute vec3 p;
 uniform vec3 H[48],W,Z; uniform float K,Tw,Dn,Lb,Sp; uniform float t,scale,lag,asp,shift,dotSize,big,offx; uniform mat3 R;
@@ -299,7 +359,9 @@ const COLS=[['夜の海','#07181f','#e6f6fa','#2b7f98','#dcf6ff','#ff7d9c',0,1,1
 const GROUP=['静か','定番','ヴィヴィッド','ハイコントラスト'],groupOf=i=>i>>3;   // 8色ずつの系統
 /* ==== ここまで ==== */
 const S={look:0,col:0,gain:1,tail:1,auto:false,shape:0,move:'breath',spin:1,breath:10,hold:80,dim:.35,around:0,thick:1,deep:.9,haze:.75,enh:0,enhOn:.5,eco:false,core:0,fill:.94,size:1,px:0,py:0,twist:2.4,fade:6,order:[0,1,2]};   // order: 外から順に 0=低 1=中 2=高
-try{const o=JSON.parse(localStorage.getItem('maku')||'{}');
+const SITE=(()=>{try{return JSON.parse($('site').textContent)}catch(e){return{}}})();
+const greet=()=>{Object.assign(S,SITE.look);if(SITE.cols?.length)S.col=SITE.cols[Math.random()*SITE.cols.length|0]};
+try{const o=JSON.parse(localStorage.getItem('maku')||'{}');if(!Object.keys(o).length)greet();
   if(o.core===undefined&&o.shape>5){Object.assign(o,o.shape===6?{shape:1,core:1,fill:.74}:{shape:6,core:1,fill:.96})}   // 前の版の「クラドニ」「細胞」を引き継ぐ
   Object.assign(S,o)}catch(e){}
 const save=()=>{try{localStorage.setItem('maku',JSON.stringify(S))}catch(e){}};
@@ -419,7 +481,7 @@ $('flip').onclick=()=>{S.order.reverse();paint()};
 $('move').onchange=e=>{S.move=e.target.value;if(S.move==='ma')S.core=1;paint()};   // 呼吸する構造は、クラドニで一番はっきり見える
 for(const k of ['spin','breath','hold'])$(k).oninput=e=>{S[k]=+e.target.value;paint()};
 $('tail').oninput=e=>{S.tail=+e.target.value;save()};
-$('init').onclick=()=>{S.order=[0,1,2];S.gain=S.tail=S.spin=1;S.breath=10;S.hold=80;S.move='breath';paint()};
+$('init').onclick=()=>{S.order=[0,1,2];S.gain=S.tail=S.spin=1;S.breath=10;S.hold=80;S.move='breath';for(const k of ['order','gain','tail','spin','breath','hold','move'])if(SITE.look?.[k]!==undefined)S[k]=SITE.look[k];paint()};
 /* ---- 画像: 縮めてこのブラウザの中だけに残す ---- */
 let pic=null,picN=0;
 const putImg=(k,u)=>{
@@ -429,6 +491,11 @@ const putImg=(k,u)=>{
   $('pic').style.backgroundImage=u?`url("${u}")`:'';
   if(u){const im=new Image(),n=picN;im.onload=()=>{if(n===picN){pic=im;picN++}};im.src=u}
 };
+/* サイトの背景: 自分で選んだ絵がなく、外してもいなければ、開くたびに前と違う1枚を敷く */
+const bare0=on=>{try{on?localStorage.setItem('maku-nopic','1'):localStorage.removeItem('maku-nopic')}catch(e){}};
+const scenery=()=>{const L=SITE.bg||[],get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};if(!L.length||location.protocol==='file:'||get('maku-pic')||get('maku-nopic'))return;
+  const was=+(get('maku-bgn')??-1),c=L.map((_,i)=>i).filter(i=>i!==was||L.length<2),i=c[Math.random()*c.length|0],u=new URL(L[i],location.href).href,im=new Image(),n=picN;
+  im.onload=()=>{if(n===picN){putImg('pic',u);try{localStorage.setItem('maku-bgn',i)}catch(e){}}};im.src=u};
 const pickImg=(k,max)=>{
   try{const u=localStorage.getItem('maku-'+k);if(u?.startsWith('data:image/'))putImg(k,u)}catch(e){}
   $('f-'+k).onchange=async e=>{
@@ -437,10 +504,10 @@ const pickImg=(k,max)=>{
     try{await im.decode()}catch(x){say('この画像は開けませんでした。JPEGかPNGで試してください。');return}
     const W=im.naturalWidth||800,H=im.naturalHeight||800,z=Math.min(1,max/Math.max(W,H)),c=document.createElement('canvas');
     c.width=Math.max(1,Math.round(W*z));c.height=Math.max(1,Math.round(H*z));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(o);
-    const u=k==='logo'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.86);putImg(k,u);
+    const u=k==='logo'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.86);if(k==='pic')bare0(false);putImg(k,u);
     try{localStorage.setItem('maku-'+k,u)}catch(x){say('画像は出せましたが、大きすぎて保存できませんでした。次に開いたときは選び直してください。')}
   };
-  $('x-'+k).onclick=()=>{putImg(k,null);try{localStorage.removeItem('maku-'+k)}catch(e){}};
+  $('x-'+k).onclick=()=>{if(k==='pic')bare0(true);putImg(k,null);try{localStorage.removeItem('maku-'+k)}catch(e){}};
 };
 $('fade').oninput=e=>{S.fade=+e.target.value;save()};
 $('dim').oninput=e=>{S.dim=+e.target.value;$('veil').style.opacity=S.dim;save()};
@@ -709,7 +776,7 @@ const watch=dt=>{const au=$('au');
 };
 const tracks=[];let now=null;
 /* 試しに聴く: 押したときに1曲だけ読み、鳴り始めたら次の1曲を読んで後ろに足す */
-const TRY=(()=>{try{return location.protocol==='file:'?[]:JSON.parse($('try').textContent)}catch(e){return[]}})();let tryAt=0,tryOn=false;
+const TRY=location.protocol==='file:'?[]:SITE.songs||[];let tryAt=0,tryOn=false;
 const trial=async()=>{const s=TRY[tryAt],was=src,first=!tracks.length;if(!s||tryOn)return;tryOn=true;
   if(first){$('b-try').disabled=true;say('「'+s.name+'」を読み込んでいます')}
   try{const a=await fetch(s.src);if(!a.ok)throw 0;const f=new File([await a.blob()],s.name+'.mp3',{type:'audio/mpeg'}),t={f,name:s.name,trial:true};
@@ -748,7 +815,8 @@ $('f-dir').onclick=()=>ready();
 $('f-dir').onchange=e=>{const a=[...e.target.files].filter(f=>/\.(mp3|wav|m4a|aac|flac|ogg|opus|aiff?)$/i.test(f.name)&&!f.name.startsWith('.'))
   .sort((x,y)=>x.webkitRelativePath.localeCompare(y.webkitRelativePath,'ja',{numeric:true}));
   if(a.length)add(a);else say('このフォルダには曲が見つかりませんでした。');e.target.value=''};
-pickImg('pic',1920);pickImg('logo',600);
+pickImg('pic',1920);pickImg('logo',600);scenery();
+$('first').hidden=!SITE.look;$('first').onclick=()=>{remember();begin(1.5);greet();polish();paint();if($('pic').hidden){bare0(false);scenery()}tell('最初の見た目に戻しました')};
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();add(e.dataTransfer.files)});
 
@@ -1079,7 +1147,7 @@ const with2D=()=>{
     for(let i=0;i<LA;i++)for(let j=0;j<LO;j++){const j1=(j+1)%LO,a=i*LO+j,b=a+LO,c=i*LO+j1,d=c+LO;one(a,b,c);one(c,b,d)}};
   const css=(c,core,z,heat)=>{const k=step(-.6,.9,z);return 'rgb('+[0,1,2].map(n=>Math.round(255*mix(mix(core[n],c.rim[n],k),c.hot[n],heat)))+')'};
   // クラドニの面
-  const net=makeNet(26),K={p:new Float32Array(net.p.length),d:null,x:new Float32Array(26000),y:new Float32Array(26000),c:new Float32Array(26000*4)};
+  const plain=makeNet(26),dense=makeNet(36),NV=dense.p.length/3;let net=plain,heavy=false,calm=0,roof=1300;const K={p:new Float32Array(NV*3),d:null,x:new Float32Array(NV),y:new Float32Array(NV),c:new Float32Array(NV*4)};
   const placeNet=(R,cx,cy,k,c,core,A=net.p)=>{const P=K.p,B=net.nn,heat=step(.1,.42,.08+.22*Math.min(1,val[2]));
     for(let v=0,o=0;v<net.nv;v++,o+=3){const X=A[o],Y=A[o+1],Z=A[o+2],x=R[0]*X+R[3]*Y+R[6]*Z,y=R[1]*X+R[4]*Y+R[7]*Z,z=R[2]*X+R[5]*Y+R[8]*Z,q=k*2.15/(3.6-z);
       P[o]=x;P[o+1]=y;P[o+2]=z;K.x[v]=cx+x*q;K.y[v]=cy-y*q;if(!core)continue;
@@ -1108,7 +1176,12 @@ const with2D=()=>{
       else{for(const i of [0,1,2])skin(M[i],false,.5*al);for(const i of [2,1,0])skin(M[i],true,.8*al)}
       smooth(seats.map(i=>M[i]));sg.putImageData(im,0,0);g.imageSmoothingQuality='high';if(pic){g.save();g.beginPath();g.arc(left+k*1.35,top+k*1.35,k*1.35,0,7);g.clip()}g.drawImage(small,left,top,k*2.7,k*2.7);if(pic)g.restore();
       // 間に合わないときは絵の細かさを落とす
-      cost=cost*.95+(performance.now()-t0)*.05;if(fade.p===1&&cost>23&&want>380){want=Math.round(Math.min(want,Q)*.88);cost=12}
+      cost=cost*.95+(performance.now()-t0)*.05;if(S.eco)net=plain;
+      else if(fade.p===1){
+        if(cost>23&&(net===dense||want>380)){if(net===dense){net=plain;heavy=true}else{roof=Math.min(want,Q);want=Math.round(roof*.88)}cost=12;calm=0}
+        // 余裕が続くときは、少しずつ細かくする。一度間に合わなかった細かさには戻さない
+        else if(cost>10)calm=0;
+        else if(++calm>45){calm=0;if(kk&&net===plain&&!heavy)net=dense;else if(want<=Q&&want*1.12<roof)want=Math.round(want*1.12)}}
     }else{
       if(kk){placeNet(R,w/2*(1+off.x),h/2*(1-sh),k);const u=Math.max(1,k/400);
         // 手前と奥の2段に分けて一度に描く
@@ -1131,7 +1204,7 @@ const with2D=()=>{
 };
 
 let render=null,soft=false;
-const goSoft=()=>{const n=cv.cloneNode();cv.replaceWith(n);cv=n;soft=true;res=1;render=with2D();$('how').hidden=false};
+const goSoft=()=>{const n=cv.cloneNode();cv.replaceWith(n);cv=n;soft=true;res=1;render=with2D();$('how').hidden=$('fix').hidden=false};
 try{render=withGL()}catch(e){console.warn(e)}
 if(!render)goSoft();
 /* 回り方。向きと傾きは、周期の違うゆっくりした波を重ねて決めるので、同じ動きの繰り返しになりにくい */
