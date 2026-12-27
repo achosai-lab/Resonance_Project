@@ -16,6 +16,19 @@ MIT License に、販売を除く条件（Commons Clause）を付けたもの（
 https://creativecommons.org/licenses/by-nc/4.0/deed.ja
 書き方の例： 「（曲名または画像）」 荒木兆彩 CC BY-NC 4.0 https://reso-ai.jp/otonomaku/
 手を加えたときは、そのことも書いてください。
+右下に出る猫のロゴ（logo.webp）は荒木兆彩の目印なので、この許可には含みません。
+
+-----
+In English
+
+Otonomaku (音の膜) is free to use, modify and share at no charge. Please keep
+the name of the original author, 荒木兆彩.
+The songs and images are free to use non-commercially with the same credit.
+Please ask before selling it or using it to make money: chosai@reso-ai.jp
+
+Program: MIT License with the Commons Clause (below)
+Songs and images: CC BY-NC 4.0, except the cat logo (logo.webp)
+https://creativecommons.org/licenses/by-nc/4.0/
 
 =====
 "Commons Clause" License Condition v1.0
@@ -35,7 +48,7 @@ whose value derives, entirely or substantially, from the functionality of the
 Software. Any license notice or attribution required by the License must also
 include this Commons Cause License Condition notice.
 
-Software: 音の膜 (Oto no Maku)
+Software: 音の膜 (Otonomaku)
 License: MIT License
 Licensor: 荒木兆彩
 

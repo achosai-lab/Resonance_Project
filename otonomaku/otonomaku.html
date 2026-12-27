@@ -20,7 +20,7 @@ whose value derives, entirely or substantially, from the functionality of the
 Software. Any license notice or attribution required by the License must also
 include this Commons Cause License Condition notice.
 
-Software: 音の膜 (Oto no Maku)
+Software: 音の膜 (Otonomaku)
 License: MIT License
 Licensor: 荒木兆彩
 
@@ -73,7 +73,7 @@ button,select{font:inherit;color:inherit}
 #pic,#veil{position:fixed;inset:0;background:center/cover no-repeat}
 #veil{background:var(--bg)}
 #logo{position:fixed;right:max(3vw,16px);bottom:max(3vw,16px);max-width:min(20vw,260px);max-height:16vh;opacity:0;transition:opacity .6s;pointer-events:none}
-body.bare #logo{opacity:.95}
+body.bare #logo{opacity:.95}#logo.site{max-height:12vh}body.bare #logo.site{opacity:.88}
 </style>
 <div id="pic" hidden></div><div id="veil" hidden></div>
 <canvas id="cv" role="img" aria-label="音に合わせて動く半透明の膜"></canvas>
@@ -87,6 +87,7 @@ h1{margin:0;font-size:32px;line-height:1.1;font-weight:500}
 #how,#ratio,#spec{margin:4px 0 0;font-size:13px;opacity:.75}
 #ask{margin:10px 0 0;font-size:14px;display:flex;align-items:center;gap:10px;pointer-events:auto}#ask-p{display:flex;gap:8px}#ask button{font-size:14px;min-height:40px;padding:0 14px;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:20px;background:transparent;cursor:pointer}#ask [aria-pressed=true]{background:var(--ink);color:var(--bg)}#mine{margin:6px 0 0;font-size:13px;opacity:.75}
 #meter{display:flex;gap:12px;align-items:flex-end;font-size:13px}
+#side{display:grid;gap:8px;justify-items:end}#lang{pointer-events:auto;font-size:13px;min-height:32px;padding:0 10px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:16px;background:transparent;cursor:pointer}
 #meter span{display:grid;justify-items:center;gap:4px}
 #meter i{display:block;width:4px;height:44px;background:linear-gradient(var(--ink),var(--ink)) bottom/100% var(--v,0%) no-repeat,color-mix(in srgb,var(--ink) 22%,transparent)}
 </style>
@@ -99,7 +100,7 @@ h1{margin:0;font-size:32px;line-height:1.1;font-weight:500}
 <svg id="sign" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
 <header class="ui">
   <div><h1>音の膜</h1><p id="say" role="status">見本の動きです（音は鳴っていません）</p><p id="spec" hidden></p><p id="how" hidden>WebGLが使えないので、粗めの描画です（直し方は「設定」）</p><p id="ratio" hidden></p><p id="ask" hidden><span>動き</span><span id="ask-p" role="group" aria-label="動き"></span></p></div>
-  <div id="meter" aria-hidden="true"><span><i></i>低</span><span><i></i>中</span><span><i></i>高</span></div>
+  <div id="side"><div id="meter" aria-hidden="true"><span><i></i>低</span><span><i></i>中</span><span><i></i>高</span></div><button id="lang" type="button">English</button></div>
 </header>
 
 <style>
@@ -147,7 +148,7 @@ body.pic header>div{background:color-mix(in srgb,var(--bg) 78%,transparent);padd
 #play{display:none!important}
 /* 小さい窓で置いておくとき: 曲名と、前・再生・次だけにする。曲がまだなければ「曲を足す」を出す */
 @media(max-width:700px) and (max-height:480px){
-  header{padding:10px 14px}h1,#spec,#how,#ratio,#ask,#meter,.panel{display:none!important}#say{margin:0;font-size:13px;max-width:calc(100vw - 48px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header{padding:10px 14px}h1,#spec,#how,#ratio,#ask,#side,.panel{display:none!important}#say{margin:0;font-size:13px;max-width:calc(100vw - 48px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   body.pic header>div{padding:4px 10px}#dock{padding:0 14px 10px}#bar{justify-content:center;flex-wrap:nowrap}
   body.has #bar>:not(#prev,#play,#next){display:none!important}body:not(.has) #bar>:not(.main,#mic,#file){display:none!important}
   body.has #play{display:inline-flex!important}#play svg{width:20px;height:20px;fill:currentColor}
@@ -223,7 +224,7 @@ body.pic header>div{background:color-mix(in srgb,var(--bg) 78%,transparent);padd
 </div>
 
 <!-- サイトに置くときの設定。空なら何も変わらない
-     songs: 「試しに聴く」で流す曲 / look: 初めて開いた人に見せる設定 / cols: 最初の色の候補(この中から1つ) / bg: 背景の候補(開くたびに1枚) -->
+     songs: 「試しに聴く」で流す曲 / look: 初めて開いた人に見せる設定 / cols: 最初の色の候補(この中から1つ) / bg: 背景の候補(開くたびに1枚) / logo: 右下に出すロゴ -->
 <script id="site" type="application/json">{}</script>
 <script id="vs" type="x-shader">
 attribute vec3 p;
@@ -360,7 +361,7 @@ try{const o=JSON.parse(localStorage.getItem('maku')||'{}');if(!Object.keys(o).le
   if(o.core===undefined&&o.shape>5){Object.assign(o,o.shape===6?{shape:1,core:1,fill:.74}:{shape:6,core:1,fill:.96})}   // 前の版の「クラドニ」「細胞」を引き継ぐ
   Object.assign(S,o)}catch(e){}
 const save=()=>{try{localStorage.setItem('maku',JSON.stringify(S))}catch(e){}};
-const say=m=>$('say').textContent=m;
+let said=$('say').textContent;const say=m=>$('say').textContent=said=m;
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 
 /* ---- 操作 ---- */
@@ -433,9 +434,10 @@ const handle=v=>{v.addEventListener('pointerdown',grabOn);v.addEventListener('po
 const LOOK=['shape','twist','core','fill','look','col','around','thick','deep','haze','move','spin','breath','hold','tail','order'],pack=()=>JSON.stringify(Object.fromEntries(LOOK.map(k=>[k,S[k]])));
 let favs=[],past=[],sayT=0,sayBack='',sayNow='';
 try{const f=JSON.parse(localStorage.getItem('maku-favs')||'[]');if(Array.isArray(f))favs=f}catch(e){}
+let ratio='';
 const nameOf=o=>[COLS[o.col]?.[0],SHAPES[o.shape]?.[0]+'＋'+CORES[o.core],LOOKS[o.look],'まわり '+AROUND[o.around]].join('　');
 // しばらく出して、元の文に戻す
-const tell=m=>{const t=$('say').textContent;if(t!==sayNow)sayBack=t;say(sayNow=m);clearTimeout(sayT);sayT=setTimeout(()=>{if($('say').textContent===sayNow)say(sayBack);sayNow=''},6000)};
+const tell=m=>{const t=said;if(t!==sayNow)sayBack=t;say(sayNow=m);clearTimeout(sayT);sayT=setTimeout(()=>{if(said===sayNow)say(sayBack);sayNow=''},6000)};
 const remember=()=>{const p=pack();if(past[past.length-1]!==p)past.push(p);if(past.length>30)past.shift();$('undo').disabled=false};
 const wear=(o,sec=1.5)=>{begin(sec);for(const k of LOOK)if(o[k]!==undefined)S[k]=k==='order'?[...o[k]]:o[k];paint()};
 const drawFavs=()=>{$('favs').replaceChildren(...Array.from({length:9},(_,i)=>{const e=document.createElement('button'),f=favs[i];e.type='button';e.textContent=i+1;e.className=f?'':'no';e.ariaLabel=f?`${i+1}番 ${nameOf(f)}`:`${i+1}番 空き`;e.title=f?nameOf(f):'空き';e.onclick=()=>recall(i);return e}))};
@@ -453,7 +455,7 @@ const mix=()=>{const p=(n,x)=>{const v=Math.floor(Math.random()*(n-1));return v>
   begin(1.5);S.shape=p(SHAPES.length,S.shape);S.core=Math.random()<.65?1:0;S.fill=.6+.38*Math.random();S.col=p(COLS.length,S.col);S.look=Math.random()<.55?0:1+Math.floor(Math.random()*2);S.around=p(AROUND.length,S.around);paint();tell(nameOf(S))};
 $('mix').onclick=mix;
 // キー1つで、項目を1つずつ送る
-const MOVES=['breath','ma','song','even','stop'],turnBy=(k,d)=>{remember();const go=(v,n)=>(v+d+n)%n;
+const MOVE={breath:'呼吸に合わせる',ma:'呼吸する構造',song:'曲に合わせる',even:'一定の速さ',stop:'回さない'},MOVES=['breath','ma','song','even','stop'],turnBy=(k,d)=>{remember();const go=(v,n)=>(v+d+n)%n;
   if(k==='group'){begin(1.5);S.col=go(groupOf(S.col),GROUP.length)*8+(S.col&7)}
   else if(k==='col'){const c=go(S.col,COLS.length);begin(1.5);S.col=c}
   else if(k==='shape')S.shape=go(S.shape,SHAPES.length);
@@ -461,7 +463,7 @@ const MOVES=['breath','ma','song','even','stop'],turnBy=(k,d)=>{remember();const
   else if(k==='look'){begin(.8);S.look=go(S.look,LOOKS.length)}
   else if(k==='around')S.around=go(S.around,AROUND.length);
   else{S.move=MOVES[go(MOVES.indexOf(S.move),MOVES.length)];if(S.move==='ma')S.core=1}
-  paint();tell(k==='move'?'回り方：'+$('move').selectedOptions[0].textContent:nameOf(S))};
+  paint();tell(k==='move'?'回り方：'+MOVE[S.move]:nameOf(S))};
 $('haze').oninput=e=>{S.haze=+e.target.value;save()};
 $('deep').oninput=e=>{S.deep=+e.target.value;save()};
 $('thick').oninput=e=>{S.thick=+e.target.value;save()};
@@ -485,16 +487,18 @@ $('init').onclick=()=>{S.order=[0,1,2];S.gain=S.tail=S.spin=1;S.breath=10;S.hold
 let pic=null,picN=0;
 const putImg=(k,u)=>{
   $('x-'+k).hidden=!u;
-  if(k==='logo'){$('logo').hidden=$('n-logo').hidden=!u;if(u)$('logo').src=u;else $('logo').removeAttribute('src');return}
+  if(k==='logo'){$('logo').hidden=$('n-logo').hidden=!u;$('logo').classList.toggle('site',!!u&&!u.startsWith('data:'));if(u)$('logo').src=u;else $('logo').removeAttribute('src');return}
   $('l-dim').hidden=$('pic').hidden=$('veil').hidden=!u;B.classList.toggle('pic',!!u);picN++;pic=null;
   $('pic').style.backgroundImage=u?`url("${u}")`:'';
   if(u){const im=new Image(),n=picN;im.onload=()=>{if(n===picN){pic=im;picN++}};im.src=u}
 };
 /* サイトの背景: 自分で選んだ絵がなく、外してもいなければ、開くたびに前と違う1枚を敷く */
-const bare0=on=>{try{on?localStorage.setItem('maku-nopic','1'):localStorage.removeItem('maku-nopic')}catch(e){}};
+const bare0=(on,k='pic')=>{try{on?localStorage.setItem('maku-no'+k,'1'):localStorage.removeItem('maku-no'+k)}catch(e){}};
 const scenery=()=>{const L=SITE.bg||[],get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};if(!L.length||location.protocol==='file:'||get('maku-pic')||get('maku-nopic'))return;
   const was=+(get('maku-bgn')??-1),c=L.map((_,i)=>i).filter(i=>i!==was||L.length<2),i=c[Math.random()*c.length|0],u=new URL(L[i],location.href).href,im=new Image(),n=picN;
   im.onload=()=>{if(n===picN){putImg('pic',u);try{localStorage.setItem('maku-bgn',i)}catch(e){}}};im.src=u};
+/* サイトのロゴ: 自分で選んだロゴがなく、外してもいなければ出す */
+const emblem=()=>{let own=false;try{own=localStorage.getItem('maku-logo')||localStorage.getItem('maku-nologo')}catch(e){}if(SITE.logo&&!own&&location.protocol!=='file:')putImg('logo',new URL(SITE.logo,location.href).href)};
 const pickImg=(k,max)=>{
   try{const u=localStorage.getItem('maku-'+k);if(u?.startsWith('data:image/'))putImg(k,u)}catch(e){}
   $('f-'+k).onchange=async e=>{
@@ -503,10 +507,10 @@ const pickImg=(k,max)=>{
     try{await im.decode()}catch(x){say('この画像は開けませんでした。JPEGかPNGで試してください。');return}
     const W=im.naturalWidth||800,H=im.naturalHeight||800,z=Math.min(1,max/Math.max(W,H)),c=document.createElement('canvas');
     c.width=Math.max(1,Math.round(W*z));c.height=Math.max(1,Math.round(H*z));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(o);
-    const u=k==='logo'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.86);if(k==='pic')bare0(false);putImg(k,u);
+    const u=k==='logo'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.86);bare0(false,k);putImg(k,u);
     try{localStorage.setItem('maku-'+k,u)}catch(x){say('画像は出せましたが、大きすぎて保存できませんでした。次に開いたときは選び直してください。')}
   };
-  $('x-'+k).onclick=()=>{if(k==='pic')bare0(true);putImg(k,null);try{localStorage.removeItem('maku-'+k)}catch(e){}};
+  $('x-'+k).onclick=()=>{bare0(true,k);putImg(k,null);try{localStorage.removeItem('maku-'+k)}catch(e){}};
 };
 $('fade').oninput=e=>{S.fade=+e.target.value;save()};
 $('dim').oninput=e=>{S.dim=+e.target.value;$('veil').style.opacity=S.dim;save()};
@@ -558,7 +562,7 @@ const float=async()=>{
   handle(w);w.addEventListener('keydown',onKey);for(const e of ['pointermove','pointerdown','keydown'])w.addEventListener(e,wake);
   d.body.addEventListener('click',e=>{if(e.target.tagName==='CANVAS')flip()});
   w.addEventListener('pagehide',()=>{if(pip===w)goHome()});
-  open();bare(false);$('away').hidden=false;$('out').textContent='絵を戻す';face(going);wake();raf()};
+  open();bare(false);$('away').hidden=false;$('out').textContent='絵を戻す';face(going);wake();guard(d.body);raf()};
 $('out').onclick=$('home2').onclick=float;
 let hid=false;
 addEventListener('pointerdown',e=>hid=e.pointerType!=='mouse'&&B.classList.contains('bare'),true);
@@ -814,8 +818,27 @@ $('f-dir').onclick=()=>ready();
 $('f-dir').onchange=e=>{const a=[...e.target.files].filter(f=>/\.(mp3|wav|m4a|aac|flac|ogg|opus|aiff?)$/i.test(f.name)&&!f.name.startsWith('.'))
   .sort((x,y)=>x.webkitRelativePath.localeCompare(y.webkitRelativePath,'ja',{numeric:true}));
   if(a.length)add(a);else say('このフォルダには曲が見つかりませんでした。');e.target.value=''};
-pickImg('pic',1920);pickImg('logo',600);scenery();
-$('ask').hidden=!greeted;$('first').hidden=!SITE.look;$('first').onclick=()=>{remember();begin(1.5);greet();polish();paint();if($('pic').hidden){bare0(false);scenery()}tell('最初の見た目に戻しました')};
+/* ---- 英語表示 ---- 画面の文字は日本語のまま作り、英語のときだけ出る直前に置き換える */
+const EN={"音の膜":"Otonomaku","音に合わせて動く半透明の膜":"A translucent membrane that moves with the sound","見本の動きです（音は鳴っていません）":"Demo motion (no sound playing)","WebGLが使えないので、粗めの描画です（直し方は「設定」）":"WebGL is unavailable, so the drawing is coarser (see Settings)","動き":"Motion","にぎやかに":"Lively","静かに":"Calm","低":"Low","中":"Mid","高":"High","絵は別の窓に出しています。曲や見た目は、ここから変えられます。":"The picture is in its own window. You can still change songs and looks here.","ここに戻す":"Bring it back","曲リスト":"Songs","フォルダごと足す":"Add a folder","順番をまぜる":"Shuffle","全部消す":"Clear all","まだ曲がありません。「曲を足す」で何曲でもまとめて選べます。":"No songs yet. Use “Add songs” to pick as many as you like.","見た目":"Look","色の系統":"Color family","雰囲気":"Mood","おまかせで混ぜる":"Surprise me","1つ前に戻す":"Undo","最初の見た目":"Starting look","お気に入り":"Favorites","今の見た目を覚える":"Save this look","形（外側）":"Shape (outside)","形":"Shape","ねじれの強さ":"Twist","大きさ":"Size","画面をつかんで動かすと、好きな場所に置けます。":"Drag the picture to place it anywhere.","真ん中に戻す":"Center it","中身":"Inside","中身の大きさ":"Inside size","描き方":"Drawing style","ぼんやり光らせる":"Soft glow","まわり":"Surroundings","まわりの奥行き":"Depth of surroundings","まわりの濃さ":"Strength of surroundings","画像":"Images","背景を選ぶ":"Choose background","背景を外す":"Remove background","ロゴを選ぶ":"Choose logo","ロゴを外す":"Remove logo","背景にかける色の濃さ":"Background tint","ロゴは、操作が消えている間だけ右下に出ます。":"The logo shows at the lower right while the controls are hidden.","曲が変わるたびに雰囲気も変える":"Change mood with every song","移り変わりの長さ":"Crossfade length","設定":"Settings","ブラウザの設定で、グラフィックの高速化（ハードウェア アクセラレーション）を入れて開き直すと、膜がなめらかになることがあります。":"Turning on hardware acceleration in your browser settings and reopening this page may make the membrane smoother.","感度":"Sensitivity","音のエンハンス":"Sound enhancer","余韻":"Afterglow","回り方":"Turning","呼吸に合わせる":"With the breath","呼吸する構造":"Breathing Structure","曲に合わせる":"With the song","一定の速さ":"Steady","回さない":"Still","1呼吸の長さ":"Length of a breath","発散までの長さ":"Time until it bursts","回る速さ":"Turning speed","マイク入力":"Microphone","軽く動かす（ファンが回るとき）":"Light mode (if the fan spins up)","膜を逆順に":"Reverse the layers","元に戻す":"Reset","音の膜　© 2026 荒木兆彩　改造も無料の再配布も自由。販売は相談を（MIT License + Commons Clause）":"Otonomaku © 2026 荒木兆彩. Free to modify and share at no charge; please ask before selling (MIT License + Commons Clause)","キー一覧":"Keyboard shortcuts","見た目を覚える":"Saving looks","今の見た目をその番号に覚える":"Save the current look to that number","覚えた見た目を呼び出す":"Recall a saved look","1つ前の見た目に戻す":"Back to the previous look","1つずつ替える（Shiftと一緒に押すと逆順）":"Step through (hold Shift to go backwards)","色の系統（静か・定番・ヴィヴィッド・ハイコントラスト）":"Color family (Quiet, Classic, Vivid, High contrast)","大きさ（マウスホイールでも変わる）":"Size (mouse wheel works too)","位置と大きさを元に戻す（位置は、画面をつかんで動かす）":"Reset position and size (drag the picture to move it)","演奏":"Playing","今すぐ発散させる（回り方が「呼吸する構造」のとき）":"Burst now (when Turning is “Breathing Structure”)","スペース":"Space","再生・一時停止":"Play / pause","次の曲":"Next song","前の曲":"Previous song","前の曲（3秒以上聴いていれば、曲の頭に戻る）":"Previous song (after 3 seconds, back to the start)","5秒戻る・進む":"Back / forward 5 seconds","音のエンハンスを入れる・切る（聴き比べ）":"Sound enhancer on / off (compare)","全画面":"Full screen","絵だけを別の窓に出す・戻す":"Pop the picture out / bring it back","操作を隠す・出す":"Hide / show the controls","この一覧":"This list","曲を足す":"Add songs","試しに聴く":"Try a sample","マイクで動かす":"Use the mic","マイクを止める":"Stop the mic","キー":"Keys","別の窓に出す":"Pop out","絵を戻す":"Bring back","球":"Sphere","立方体":"Cube","角丸の箱":"Rounded box","まきびし":"Caltrop","ねじれ箱":"Twisted box","八面体":"Octahedron","細胞":"Cell","膜":"Membrane","クラドニ":"Chladni","丸":"round","円盤":"disc","俵":"barrel","箱":"box","紡錘":"spindle","らせん":"helix","アメーバ":"amoeba","なし":"None","波紋":"Ripples","光の粒":"Light motes","波紋と粒":"Ripples and motes","弾幕":"Barrage","ほどける波紋":"Fraying ripples","花火":"Fireworks","線":"Lines","粒":"Dots","低音":"Lows","中音":"Mids","高音":"Highs","外側":"Outer","中間":"Middle","内側":"Inner","夜の海":"Night sea","白紙":"Paper","紅":"Crimson","藤":"Wisteria","霧":"Mist","灯":"Lamplight","若竹":"Bamboo","晴天":"Clear sky","黒金":"Black & gold","白金":"White & gold","紅白":"Red & white","藍白":"Indigo & white","墨朱":"Ink & vermilion","翡翠金":"Jade & gold","紫金":"Purple & gold","青橙":"Blue & orange","ピンク":"Pink","レモン":"Lemon","シアン":"Cyan","ライム":"Lime","オレンジ":"Orange","群青":"Ultramarine","紫電":"Violet","エメラルド":"Emerald","黒白":"Black / white","白黒":"White / black","黒赤":"Black / red","黒黄":"Black / yellow","黒緑":"Black / green","黒青":"Black / blue","黄黒":"Yellow / black","ネオン":"Neon","静か":"Quiet","定番":"Classic","ヴィヴィッド":"Vivid","ハイコントラスト":"High contrast","切":"off","空き":"empty","真ん中に戻しました":"Back in the center","最初の見た目に戻しました":"Back to the starting look","9つとも埋まっています。Shift＋数字で上書きできます":"All nine are taken. Shift + a number overwrites one.","この画像は開けませんでした。JPEGかPNGで試してください。":"Couldn’t open this image. Please try a JPEG or PNG.","画像は出せましたが、大きすぎて保存できませんでした。次に開いたときは選び直してください。":"The image is showing but is too large to save. Please choose it again next time.","別の窓を開けませんでした。ブラウザがポップアップを止めていないか見てください":"Couldn’t open a window. Please check whether your browser is blocking pop-ups.","この画面からは別の窓を出せません。保存した「音の膜.html」を開くと使えます":"Pop out isn’t available here. It works when you open the saved HTML file.","この曲の再生方法では、エンハンスは使えません":"The enhancer isn’t available for this song.","エンハンス 切（元の音）":"Enhancer off (original sound)","軽く動かしています":"Light mode on","通常の細かさに戻しました":"Back to full detail","Bキーの発散は、回り方が「呼吸する構造」のときに使えます":"The B key works when Turning is “Breathing Structure”.","ここではマイクを使えません。音声ファイルなら動きます。":"The mic isn’t available here. Audio files will work.","マイクの音で動いています。録音も送信もしていません。":"Moving to your mic. Nothing is recorded or sent.","マイクが切れました。見本の動きに戻しています。":"The mic was disconnected. Back to the demo motion.","マイクが見つかりません。つなぐか、音声ファイルを開いてください。":"No microphone found. Connect one, or open an audio file.","マイクがまだ使えません。許可した直後なら、もう一度押してください。だめなら音声ファイルで動きます。":"The mic isn’t ready. If you just allowed it, press again. Otherwise, audio files will work.","マイクを開けませんでした。ほかのアプリが使っていないか確認してください。":"Couldn’t open the mic. Please check whether another app is using it.","マイクを止めました。見本の動きです（音は鳴っていません）":"Mic stopped. Demo motion (no sound playing)","再生ボタンを押してください。":"Please press play.","再生はできますが、音を読み取れませんでした。WAVかMP3で試してください。":"It plays, but the sound couldn’t be analyzed. Please try WAV or MP3.","音を読み取れませんでした。30分より短いファイルで試してください。":"Couldn’t analyze the sound. Please try a file under 30 minutes.","試しの曲を読み込めませんでした。「曲を足す」で手元の曲を選べます。":"Couldn’t load the sample. Use “Add songs” to pick your own.","このフォルダには曲が見つかりませんでした。":"No songs found in this folder.","周波数を変換":"resampled","エンハンス入り":"enhanced","音量を下げています":"volume lowered","そのまま":"as is"};
+const TIE=[[/^(.+)　(.+)＋(.+)　(.+)　まわり (.+)$/,(a,b,c,d,e)=>`${tr(a)}, ${tr(b)} + ${tr(c)}, ${tr(d)}, around: ${tr(e)}`],
+  [/^(\d)番 (.+)$/,(n,x)=>`${n}: ${tr(x)}`],[/^(\d)番：(.+)$/,(n,x)=>`${n}: ${tr(x)}`],[/^1つ前：(.+)$/,x=>'Back to: '+tr(x)],[/^回り方：(.+)$/,x=>'Turning: '+tr(x)],
+  [/^(\d)番は空きです。/,n=>`${n} is empty. Shift + ${n} saves the current look.`],[/^(\d)番に(上書きして)?覚えました：(.+?)(（このブラウザ.+）)?$/,(n,o,x,b)=>`${o?'Overwrote':'Saved to'} ${n}: ${tr(x)}${b?' (not kept after closing: this browser can’t save it)':''}`],
+  [/^(にぎやかに|静かに)動かします/,x=>`${tr(x)} motion (change it any time in Settings)`],[/^大きさ (\d+%)$/,x=>'Size '+x],[/^感度 (.+)$/,x=>'Sensitivity '+x],[/^エンハンス (\d+%)$/,x=>'Enhancer '+x],[/^約(\d+)秒$/,x=>`about ${x} s`],[/^(\d+)秒$/,x=>x+' s'],[/^入力 (\d+)$/,x=>'Input '+x],
+  [/^音の比 ([\d：]+)(?:　(.+?))?(?:　(.+))?$/,(q,a,b)=>['Ratio '+q.replaceAll('：',':'),...[a,b].filter(Boolean).map(x=>GO[x]||tr(x))].join('  ')],[/^(.*) → 出力 (\S+)　(.+)$/,(a,b,w)=>`${a} → output ${b}  ${w.split('・').map(tr).join(', ')}`],
+  [/^曲リスト（(\d+)）$/,n=>`Songs (${n})`],[/^「(.+)」を読み込んでいます$/,x=>`Loading “${x}”`],[/^(.+) を読み込んでいます$/,x=>`Loading ${x}`],[/^(.+)（停止中。画面クリックで再生）$/,x=>`${x} (paused, click the picture to play)`],[/^(.+)（(\d+)曲を後ろに足しました）$/,(x,n)=>`${x} (${n} added to the list)`],[/^(.+)を上へ$/,x=>`Move ${x} up`],[/^(.+)を外す$/,x=>`Remove ${x}`],
+  [/^「(.+)」はこのブラウザで再生できない形式です。/,x=>`This browser can’t play “${x}”. Converting it to MP3, WAV or FLAC will work.`],[/^「(.+)」を読めませんでした。/,x=>`Couldn’t read “${x}”. It may have been moved or changed since you chose it. Please add it again.`]];
+const GO={呼吸:'breathing',溜め:'gathering',発散:'bursting',収束:'settling',間:'resting'};
+const tr=s=>{if(!/[ぁ-んァ-ヶ一-龠]/.test(s))return s;const [,a,t,b]=s.match(/^(\s*)([^]*?)(\s*)$/);if(EN[t])return a+EN[t]+b;for(const [q,f] of TIE){const m=t.match(q);if(m)return a+f(...m.slice(1))+b}return s};
+let lang='ja';try{lang=localStorage.getItem('maku-lang')||((navigator.languages||[navigator.language]).some(l=>/^ja/i.test(l))?'ja':'en')}catch(e){}
+const kept=new WeakMap(),ATTR=['aria-label','title'],swap=(n,k)=>{const v=k?n.getAttribute(k):n.nodeValue;if(!v)return;const m=kept.get(n)||{};kept.set(n,m);const ja=m[k]?.[1]===v?m[k][0]:v,out=lang==='en'?tr(ja):ja;m[k]=[ja,out];if(out!==v)k?n.setAttribute(k,out):n.nodeValue=out};
+const sweep=n=>{if(n.nodeType===3){if(!n.parentElement?.closest('script,style,.t,#lang'))swap(n,'');return}if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.tagName))return;for(const k of ATTR)if(n.hasAttribute(k))swap(n,k);n.childNodes.forEach(sweep)};
+const eye=new MutationObserver(L=>{for(const m of L)if(m.type==='childList')m.addedNodes.forEach(sweep);else if(m.type==='attributes')swap(m.target,m.attributeName);else sweep(m.target)});
+const guard=b=>{sweep(b);eye.observe(b,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR})};
+const speak=()=>{document.documentElement.lang=lang;document.title=lang==='en'?'Otonomaku':'音の膜';$('lang').textContent=lang==='en'?'日本語':'English';$('lang').lang=lang==='en'?'ja':'en';sweep(document.body);if(pip)sweep(pip.document.body)};
+$('lang').onclick=()=>{lang=lang==='en'?'ja':'en';try{localStorage.setItem('maku-lang',lang)}catch(e){}speak()};
+guard(document.body);speak();
+pickImg('pic',1920);pickImg('logo',600);scenery();emblem();
+$('ask').hidden=!greeted;$('first').hidden=!SITE.look;$('first').onclick=()=>{remember();begin(1.5);greet();polish();paint();if($('pic').hidden){bare0(false);scenery()}if($('logo').hidden){bare0(false,'logo');emblem()}tell('最初の見た目に戻しました')};
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();add(e.dataTransfer.files)});
 
@@ -919,7 +942,7 @@ const chooseForm=dt=>{
   if(h){for(let i=0;i<3;i++)kl.amp[i]+=(h.amp[i]-kl.amp[i])*.05;kl.off+=(Math.min(1,h.e/260)-kl.off)*.05;
     if(kl.p===1&&(ma?bs.pick:kl.held>KL.hold)&&kl.wantT>=(ma?.4:1)&&kl.want!==kl.to.join()){kl.from=kl.to;kl.to=h.q;kl.p=0;kl.held=0;bs.pick=false}}
   if(ma&&(bs.go==='out'||bs.go==='rest'||bs.t>6))bs.pick=false;
-  const t='音の比 '+kl.to.join('：')+(isCell()?'　'+CELLS[cell.to][0]:'')+(ma?'　'+{keep:'呼吸',near:'溜め',out:'発散',in:'収束',rest:'間'}[bs.go]:'');if($('ratio').textContent!==t)$('ratio').textContent=t;
+  const t='音の比 '+kl.to.join('：')+(isCell()?'　'+CELLS[cell.to][0]:'')+(ma?'　'+{keep:'呼吸',near:'溜め',out:'発散',in:'収束',rest:'間'}[bs.go]:'');if(ratio!==t)$('ratio').textContent=ratio=t;
 };
 // 面を張る（サーフェスネット法）。n は1辺の細かさ
 const makeNet=n=>{
